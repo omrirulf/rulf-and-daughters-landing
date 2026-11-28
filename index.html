@@ -60,6 +60,14 @@
     conversions on customer devices" is on by default and can use that
     email too. The line under the form says the email is only used to
     write about this cream.
+
+    If this pixel is ever enabled, first put these two texts back:
+    1. In privacy.html, on a line of its own between the paragraph about
+       MailerLite and the last paragraph, paste this whole line:
+       <p>This site may also use a Meta pixel, a small piece of code from Meta (the company behind Facebook and Instagram) that uses cookies to tell Meta about your visit, so that we can measure how our ads perform and Meta can target ads. You can opt out of that ad targeting at <a href="https://www.aboutads.info/choices">aboutads.info/choices</a>.</p>
+    2. In the footer of this page, in the last line, inside the link and
+       right after "about this cream.", add a space and this sentence:
+       A Meta pixel may measure ad performance.
     =====================================================================
   -->
   <!-- META-PIXEL-SWITCH (delete this whole line to turn the pixel on)
@@ -552,15 +560,15 @@
   <!-- FOOTER -->
   <footer class="site-footer">
     <div class="wrap">
-      <!-- FOOTER PLACEHOLDER: before launch, replace the bracketed sentence below with the business name, mailing address and contact email. -->
-      <p>Rulf &amp; Daughters. Made by Omri Rulf, a father and MSc chemist. [Business name, mailing address and contact email to add before launch.]</p>
+      <!-- This line opens with the business name and ends with the contact email. There is no mailing address here on purpose: it goes in the emails themselves, where MailerLite adds it. The email is plain text for now (no mailto link). -->
+      <p>Rulf &amp; Daughters. Made by Omri Rulf, a father and MSc chemist. hello@rulfanddaughters.com.</p>
 
       <p>This product is a cosmetic, not a drug or medicine. If you have concerns about your skin, ask your doctor before using a new product. Do a patch test before first use. Stop using it and rinse if irritation occurs. Contains lanolin. For external use only.</p>
 
       <p>Not yet for sale. Joining the waitlist is not an order.</p>
 
       <!-- PRIVACY NOTICE: this line links to privacy.html, the short privacy page. -->
-      <p><a href="privacy.html">We collect your email only to write to you about this cream. A Meta pixel may measure ad performance.</a></p>
+      <p><a href="privacy.html">We collect your email only to write to you about this cream.</a></p>
     </div>
   </footer>
 
