@@ -7,7 +7,7 @@ The landing page for rulfanddaughters.com, plus a short privacy page. Plain HTML
 | `index.html` | The entire landing page |
 | `privacy.html` | The short privacy page, linked from under the waitlist form and from the last line of the footer |
 | `styles.css` | All styling |
-| `photos/` | The photo files (placeholders for now) |
+| `photos/` | The photo files |
 | `CNAME` | The custom domain for GitHub Pages (`rulfanddaughters.com`) |
 | `.nojekyll` | Tells GitHub Pages to publish the files exactly as they are |
 | `.gitignore` | Keeps system clutter files (such as `.DS_Store`) out of the site |
@@ -28,7 +28,7 @@ Some facts also appear in more than one section. If the recipe changes, search `
 
 1. **MailerLite embed**, in the waitlist section (`<!-- SECTION 7 — WAITLIST -->`). Replace everything between `<!-- MAILERLITE PLACEHOLDER START -->` and `<!-- MAILERLITE PLACEHOLDER END -->` with the HTML embed code from MailerLite. The comment above the placeholder says where to find the code and how to set the form up.
 2. **Meta pixel**, in the `<head>`, just before `</head>`. It is commented out, so it does nothing yet. The comment above it says where to find the pixel ID and how to switch it on.
-3. **Photos**, in `photos/`. Replace `photos/hero-jar.jpg` and `photos/texture-hands.jpg` with real photos using the same file names. Each must be a real JPEG with exactly the same lowercase name (not `.JPG`, `.jpeg` or a renamed iPhone HEIC file), because file names are case-sensitive once the site is online. Phone photos usually record where they were taken, and the repository and the site are public, so export a copy without location data first (on iPhone: Share, Options, turn off Location). The comment above each `<img>` in `index.html` lists the shot to take and the rules for every photo. Two optional extra photos (story and ingredients sections) are described in comments in those sections. Export photos at 1080x1350 and keep each under about 300 KB so the page stays fast.
+3. **Photos**, in `photos/`. The hero, texture and ingredients photos are in place (`hero-jar.jpg`, `texture-hands.jpg`, `ingredients-flatlay.jpg`). To change one, save the new photo over the old file using the same file name. Each must be a real JPEG with exactly the same lowercase name (not `.JPG`, `.jpeg` or a renamed iPhone HEIC file), because file names are case-sensitive once the site is online. Phone photos usually record where they were taken, and the repository and the site are public, so export a copy without location data first (on iPhone: Share, Options, turn off Location). The comment above each `<img>` in `index.html` lists the shot to take and the rules for every photo. The alt text to update if the photo changes is on the `<img>` line just below that comment (the hero alt text is also in two `image:alt` tags at the top). One optional extra photo (story section) is described in a comment in that section. Export photos at 1080x1350 and keep each under about 300 KB so the page stays fast.
 
 One more thing to fill in before launch: the bracketed sentence in the footer of `index.html` (business name, mailing address and contact email). The privacy page gives `hello@rulfanddaughters.com` as the contact address, so that mailbox has to exist before launch.
 
