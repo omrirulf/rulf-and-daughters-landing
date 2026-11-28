@@ -46,12 +46,13 @@
     with the real ID.
 
     How to uncomment: delete two whole lines. The first is the line
-    directly above <script> (it opens the comment). The second is the line
-    directly below </noscript> (it closes the comment). Each of the two
-    says "delete this whole line" on it. Delete the whole line each time,
-    not only the comment marks. The two occurrences to replace are in the
-    code between those lines: one in fbq('init', ...) and one in the image
-    address inside the noscript tag.
+    directly above the pixel's <script> line, just below this comment (it
+    opens the comment). The second is the line directly below </noscript>
+    (it closes the comment). Each of the two says "delete this whole line"
+    on it. Delete the whole line each time, not only the comment marks.
+    The two occurrences to replace are in the code between those lines:
+    one in fbq('init', ...) and one in the image address inside the
+    noscript tag. Leave the "MailerLite Universal" block after it alone.
 
     Before you turn it on: in that same Settings tab, make sure two
     settings are off. "Automatic advanced matching" can send the email
@@ -78,6 +79,16 @@
   src="https://www.facebook.com/tr?id=PIXEL_ID&ev=PageView&noscript=1"
   /></noscript>
   META-PIXEL-SWITCH (delete this whole line to turn the pixel on) -->
+
+  <!-- MailerLite Universal -->
+  <script>
+      (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
+      .push(arguments);},l=d.createElement(e),l.async=1,l.src=u,
+      n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})
+      (window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
+      ml('account', '2831291');
+  </script>
+  <!-- End MailerLite Universal -->
 </head>
 <body>
 
@@ -428,14 +439,15 @@
 
             <!--
               =====================================================================
-              MAILERLITE SIGNUP FORM — PLACEHOLDER (this is NOT a working form)
+              MAILERLITE SIGNUP FORM
               =====================================================================
-              Where to get the real code:
-              In MailerLite: Forms (left menu) → Embedded forms → create or open the
-              form connected to the waitlist group → copy the HTML embed code →
-              paste it here in place of this placeholder.
+              The form is drawn by MailerLite's own script. The "MailerLite
+              Universal" snippet at the end of the head loads it into the div with
+              class "ml-embedded" below. The form's wording, colors and settings
+              live in MailerLite: change them there and they show up here by
+              themselves. Nothing has to be pasted again.
 
-              Set the MailerLite form up exactly like this:
+              The form should be set up in MailerLite exactly like this:
               - One field: Email address.
               - Button: Join the waitlist.
               - Line under the button: I will only use your email to write to you about this cream.
@@ -443,15 +455,13 @@
 
               In the first two lines the full stop only ends the line. The field
               label is "Email address" and the button text is "Join the waitlist",
-              both typed without a full stop, as in the preview below.
+              both typed without a full stop.
 
-              No title and no description in the MailerLite form. If MailerLite
-              shows its own heading and a short text above the email field, delete
-              them: the heading and the paragraph are already on this page. The
-              stylesheet also hides that block on this page, so it never shows
-              here. The message shown after sign-up has its own heading too
-              ("Thank you!" by default). Clear that heading and put the whole
-              message in the text under it.
+              MailerLite's own title and description above the email field are
+              hidden on this page by the stylesheet, because the heading and the
+              paragraph are already here. The message shown after sign-up has its
+              own heading too ("Thank you!" by default). Clear that heading and put
+              the whole message in the text under it.
 
               Two MailerLite settings to check, so the promises in the copy hold:
               - Double opt-in. MailerLite switches this on by default for a new
@@ -470,39 +480,26 @@
                 MailerLite lists editing the unsubscribe page as a paid-plan
                 feature, so on the free plan you may not be able to switch it on.
 
-              What to replace: delete everything from the line marked
-              "MAILERLITE PLACEHOLDER START" to the line marked
-              "MAILERLITE PLACEHOLDER END" below, and paste the embed code there.
-
-              If you change the form in MailerLite later (wording, colors, sizes),
-              copy the HTML embed code again and paste it over the old one. The
-              pasted code does not update by itself.
-
-              About the line under the button: it is already on this page, in the
-              paragraph with class "waitlist-trust" just after the placeholder, and
-              it stays there, under the button, when you paste the embed. So leave
-              it out of the MailerLite form. Do not also add it in MailerLite: the
-              "Privacy policy" text there sits above the button, not under it, and
-              the line would then show twice.
+              About the line under the button: it is on this page, in the paragraph
+              with class "waitlist-trust" just after the form, so leave it out of
+              the MailerLite form. Do not also add it in MailerLite: the "Privacy
+              policy" text there sits above the button, not under it, and the line
+              would then show twice.
 
               To match this page, use these colors in the MailerLite form design:
               button background #4b382b (and the same color for its hover
               background), button text #faf6ef, text #3b2e25, form background
-              #fffcf7. Button text size: 16px or larger. The stylesheet (styles.css,
-              section 11) keeps the field text at 16px and lines the pasted form
-              up with the text on this page.
+              #fffcf7. The stylesheet (styles.css, section 11) lines the form up
+              with the text on this page, keeps the field text at 16px, and gives
+              the form's button the same shape, size and typeface as the page's
+              own button, whatever is set for those in MailerLite. Only the
+              button's colors come from MailerLite.
+
+              If the form does not show, the visitor's browser has blocked
+              MailerLite's script or has JavaScript switched off.
               =====================================================================
             -->
-            <!-- MAILERLITE PLACEHOLDER START -->
-            <div class="waitlist-placeholder" id="mailerlite-placeholder">
-              <p class="placeholder-flag">Placeholder. The MailerLite sign-up form goes here.</p>
-              <div class="form-preview">
-                <label for="waitlist-email-preview">Email address</label>
-                <input id="waitlist-email-preview" type="email" autocomplete="off" disabled>
-                <button type="button" disabled>Join the waitlist</button>
-              </div>
-            </div>
-            <!-- MAILERLITE PLACEHOLDER END -->
+            <div class="ml-embedded" data-form="aDaZdG"></div>
 
             <p class="waitlist-trust">I will only use your email to write to you about this cream. <a href="privacy.html">Privacy</a></p>
           </div>
