@@ -1,6 +1,6 @@
 # Rulf & Daughters landing page
 
-The landing page for rulfanddaughters.com, plus a short privacy page. Plain HTML and CSS: no framework, no build step, no JavaScript.
+The landing page for rulfanddaughters.com, plus a short privacy page. Plain HTML and CSS: no framework and no build step. The only JavaScript is the MailerLite snippet that loads the waitlist form.
 
 | File | What it is |
 | --- | --- |
@@ -24,10 +24,10 @@ The page title and description appear three times each at the top of `index.html
 
 Some facts also appear in more than one section. If the recipe changes, search `index.html` for the old figure and change every place it appears: the percentages (lanolin, shea, oats, jojoba) and pH 5. The web address `rulfanddaughters.com` is in four tags at the top of `index.html`, in one tag at the top of `privacy.html` (the `canonical` link), in the contact email in the last paragraph of `privacy.html` and in the `CNAME` file.
 
-## The three placeholders
+## The form, the pixel and the photos
 
-1. **MailerLite embed**, in the waitlist section (`<!-- SECTION 7 — WAITLIST -->`). Replace everything between `<!-- MAILERLITE PLACEHOLDER START -->` and `<!-- MAILERLITE PLACEHOLDER END -->` with the HTML embed code from MailerLite. The comment above the placeholder says where to find the code and how to set the form up.
-2. **Meta pixel**, in the `<head>`, just before `</head>`. It is commented out, so it does nothing yet. The comment above it says where to find the pixel ID and how to switch it on.
+1. **MailerLite form**, in the waitlist section (`<!-- SECTION 7 — WAITLIST -->`). It is connected: the `MailerLite Universal` snippet at the end of the `<head>` loads the form into the `<div class="ml-embedded">` in that section. The form's wording, colors and settings are changed in MailerLite and show up on the page by themselves. The comment above the div says how the form should be set up.
+2. **Meta pixel**, in the `<head>`, just above the MailerLite snippet. It is commented out, so it does nothing yet. The comment above it says where to find the pixel ID and how to switch it on.
 3. **Photos**, in `photos/`. The hero, texture and ingredients photos are in place (`hero-jar.jpg`, `texture-hands.jpg`, `ingredients-flatlay.jpg`). To change one, save the new photo over the old file using the same file name. Each must be a real JPEG with exactly the same lowercase name (not `.JPG`, `.jpeg` or a renamed iPhone HEIC file), because file names are case-sensitive once the site is online. Phone photos usually record where they were taken, and the repository and the site are public, so export a copy without location data first (on iPhone: Share, Options, turn off Location). The comment above each `<img>` in `index.html` lists the shot to take and the rules for every photo. The alt text to update if the photo changes is on the `<img>` line just below that comment (the hero alt text is also in two `image:alt` tags at the top). One optional extra photo (story section) is described in a comment in that section. Export photos at 1080x1350 and keep each under about 300 KB so the page stays fast.
 
 One more thing to fill in before launch: the bracketed sentence in the footer of `index.html` (business name, mailing address and contact email). The privacy page gives `hello@rulfanddaughters.com` as the contact address, so that mailbox has to exist before launch.

@@ -21,7 +21,7 @@
   --button: #4b382b;        /* button background */
   --button-hover: #33261c;
   --line: #dccdb8;          /* hairlines */
-  --line-strong: #bfa98e;   /* badge and field outlines */
+  --line-strong: #bfa98e;   /* badge outlines */
   --footer-bg: #3b2e25;
   --footer-ink: #eadfce;
 
@@ -490,78 +490,17 @@ a:hover {
   background: var(--surface);
 }
 
-/* The gap above the form sits on the paragraph, so it is still there after
-   the placeholder is replaced by the MailerLite embed. */
+/* The gap above the form sits on the paragraph, so it does not depend on
+   what MailerLite puts inside the form. */
 #waitlist .split-body > p:first-child {
   margin-bottom: 1.75rem;
 }
 
-/* Placeholder for the MailerLite embed. Delete with the placeholder block. */
-.waitlist-placeholder {
-  padding: 1.25rem;
-  border: 1.5px dashed var(--line-strong);
-  border-radius: var(--radius);
-  background: var(--bg);
-}
-
-.placeholder-flag {
-  color: var(--ink-soft);
-  font-size: 0.8125rem;
-  line-height: 1.45;
-  letter-spacing: 0.02em;
-}
-
-.form-preview {
-  margin-top: 1rem;
-}
-
-.form-preview label {
-  display: block;
-  margin-bottom: 0.4rem;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  line-height: 1.3;
-}
-
-.form-preview input {
-  display: block;
-  width: 100%;
-  padding: 0.8rem 1rem;
-  border: 1px solid var(--line-strong);
-  border-radius: 0.5rem;
-  background: var(--surface);
-  color: var(--ink);
-  font: inherit;
-  line-height: 1.3;
-}
-
-.form-preview button {
-  display: block;
-  width: 100%;
-  margin-top: 0.75rem;
-  padding: 0.9rem 1.5rem;
-  border: 0;
-  border-radius: 999px;
-  background: var(--button);
-  color: var(--bg);
-  font: inherit;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.form-preview input:disabled,
-.form-preview button:disabled {
-  cursor: not-allowed;
-}
-
-.form-preview button:disabled {
-  opacity: 0.6;
-}
-
-/* The real MailerLite embed, once pasted. These rules do nothing until then.
-   They line the form up with the text column instead of centring it in its
-   own padded box, and keep the field text at 16px so iPhones do not zoom the
-   page when the field is tapped. */
+/* The MailerLite form. MailerLite's script draws it inside the div with
+   class "ml-embedded" and brings its own styles. These rules line the form up
+   with the text column instead of centring it in its own padded box, and keep
+   the field text at 16px so iPhones do not zoom the page when the field is
+   tapped. */
 #waitlist .split-body .ml-form-embedContainer .ml-form-align-center,
 #waitlist .split-body .ml-form-embedContainer .ml-form-align-default,
 #waitlist .split-body .ml-form-embedContainer .ml-form-align-right {
@@ -592,6 +531,34 @@ a:hover {
 #waitlist .split-body .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow input,
 #waitlist .split-body .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-horizontalRow input {
   font-size: 1rem !important;
+}
+
+/* The form's button: same shape, size and typeface as the page's own button
+   (.button), using the same values, so both are 49px high. Only the colors
+   come from MailerLite. MailerLite's styles use !important, so this rule
+   needs the long selector and !important to win. */
+#waitlist .split-body .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedSubmit button {
+  padding: 0.9rem 1.5rem !important;
+  border-radius: 999px !important;
+  font-family: var(--sans) !important;
+  font-size: 1.0625rem !important;
+  line-height: 1.2 !important;
+}
+
+/* The reCAPTCHA box, if it is switched on in MailerLite. MailerLite shrinks
+   it on phones but keeps its full height, which leaves an uneven gap below
+   it, and on the narrowest phones it is still a little wider than the column. */
+@media screen and (max-width: 480px) {
+  #waitlist .split-body .ml-form-recaptcha {
+    margin-bottom: 3px;
+  }
+}
+
+@media screen and (max-width: 327px) {
+  #waitlist .split-body .g-recaptcha {
+    transform: scale(0.75);
+    transform-origin: 0 0;
+  }
 }
 
 .waitlist-trust {
@@ -671,13 +638,20 @@ a:hover {
    15. Windows high-contrast mode (forced colors)
    Background fills are removed there, so the two buttons get an outline
    instead. The padding shrinks by the border width, so the size is unchanged.
+   The second rule is for the button in the MailerLite form. MailerLite's own
+   styles take its border away with !important, so this rule needs the long
+   selector and !important to win.
    -------------------------------------------------------------------------- */
 
 @media (forced-colors: active) {
-  .button,
-  .form-preview button {
+  .button {
     padding: calc(0.9rem - 2px) calc(1.5rem - 2px);
     border: 2px solid;
+  }
+
+  #waitlist .split-body .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedSubmit button {
+    padding: calc(0.9rem - 2px) calc(1.5rem - 2px) !important;
+    border: 2px solid ButtonText !important;
   }
 }
 
