@@ -953,13 +953,20 @@ a:hover {
   font-size: 0.9375rem;
 }
 
-/* What went wrong, in words, above the button. The marked fields get a
-   thicker, darker edge as well, so color is never the only sign. */
+/* What went wrong, in words, right after the first part to fix (just above
+   the button when no field is marked). The marked fields get a thicker,
+   darker edge as well, so color is never the only sign. */
 .form-error {
   color: #8f2a1c;
   font-weight: 600;
   line-height: 1.5;
   overflow-wrap: anywhere;
+}
+
+/* The email address in a message: moves to the next line in one piece, and
+   breaks only after the "@" when a whole line cannot hold it. */
+.form-error bdi.email {
+  display: inline-block;
 }
 
 .field input[aria-invalid="true"] {
@@ -995,10 +1002,12 @@ a:hover {
   cursor: progress;
 }
 
-/* On phones the form's button is as wide as the fields */
+/* On phones the form's button is as wide as the fields. Its text is
+   centred, so less side padding leaves room for enlarged text. */
 @media (max-width: 29.99em) {
   .reserve-form .button {
     justify-self: stretch;
+    padding-inline: 0.5rem;
   }
 }
 
@@ -1027,6 +1036,12 @@ a:hover {
   .reserve-form .button {
     padding: calc(0.9rem - 2px) calc(1.5rem - 2px);
     border: 2px solid;
+  }
+}
+
+@media (forced-colors: active) and (max-width: 29.99em) {
+  .reserve-form .button {
+    padding-inline: calc(0.5rem - 2px);
   }
 }
 

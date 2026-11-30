@@ -98,6 +98,7 @@
       /* After a reservation has been sent, a card brings the form back
          (name and email kept) instead of the thank-you. */
       if (!done.hidden) {
+        window[REPLY_FUNCTION] = function () {};
         done.hidden = true;
         body.hidden = false;
       }
@@ -163,14 +164,43 @@
     var part = first ? formPart(first) : null;
     form.insertBefore(errorBox, part ? part.nextSibling : button);
 
-    errorBox.textContent = errorBox.getAttribute('data-' + kind) || '';
+    setMessage(errorBox.getAttribute('data-' + kind) || '');
     errorBox.hidden = false;
     for (i = 0; i < marked.length; i += 1) {
       marked[i].setAttribute('aria-invalid', 'true');
     }
     if (first) {
       first.focus();
+    } else {
+      button.focus();
     }
+    try {
+      errorBox.scrollIntoView({ block: 'nearest' });
+    } catch (error) {
+      /* Very old browsers: the focus has already moved next to the message. */
+    }
+  }
+
+  /* Puts the message in the box. An email address in it is kept in one
+     piece, and if a line cannot hold it, it breaks only after the "@". */
+  function setMessage(text) {
+    var found = /[^\s]+@[^\s]+/.exec(text);
+    errorBox.textContent = '';
+    if (!found) {
+      errorBox.textContent = text;
+      return;
+    }
+    var address = found[0];
+    var split = address.indexOf('@') + 1;
+    var box = document.createElement('bdi');
+    box.className = 'email';
+    box.setAttribute('dir', 'ltr');
+    box.appendChild(document.createTextNode(address.slice(0, split)));
+    box.appendChild(document.createElement('wbr'));
+    box.appendChild(document.createTextNode(address.slice(split)));
+    errorBox.appendChild(document.createTextNode(text.slice(0, found.index)));
+    errorBox.appendChild(box);
+    errorBox.appendChild(document.createTextNode(text.slice(found.index + address.length)));
   }
 
   function check() {
@@ -209,7 +239,9 @@
      cannot be put in an address, so it is replaced with the sign for an
      unknown character. */
   function wellFormed(value) {
-    return String(value).replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|([^\uD800-\uDBFF]|^)[\uDC00-\uDFFF]/g, '$1�');
+    return String(value).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDFFF]/g, function (match) {
+      return match.length === 2 ? match : '\uFFFD';
+    });
   }
 
   function setSending(on) {
@@ -283,7 +315,7 @@
       /* A reply can still come after the page has given up waiting. If it
          says the reservation was saved, the thank-you replaces the message. */
       window[REPLY_FUNCTION] = function (late) {
-        if (late && late.success && !sending && done.hidden) {
+        if (late && late.success && !sending && done.hidden && chosenSize() === size) {
           clearError();
           showThanks(size);
         }

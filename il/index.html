@@ -159,9 +159,10 @@
       the action holds a placeholder where the MailerLite address goes:
       https://assets.mailerlite.com/jsonp/2831291/forms/NUMBER/subscribe,
       with the number of the MailerLite form in place of NUMBER.
-      Until then nothing is sent: with JavaScript, pressing the button
-      shows the "sending failed" message; without JavaScript, the browser
-      shows an error page, because the placeholder is not a real address.
+      Until then nothing reaches MailerLite: with JavaScript, pressing the
+      button shows the "sending failed" message; without JavaScript, the
+      browser posts the form to the placeholder address on this site,
+      which answers with an error page.
       Once connected, a browser without JavaScript posts the form to
       MailerLite itself, and the visitor sees MailerLite's reply instead of
       the Hebrew thank-you.

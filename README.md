@@ -53,9 +53,11 @@ The privacy page says the email is used only to write about this cream, is never
 5. If the MailerLite form asks people to confirm by email first (double opt-in), set `data-double-optin="true"` on the `<form>` tag, so the page shows the matching thank-you message.
 6. Make one real sign-up on the live page, and check in MailerLite that the person is in `IL-reserve` with a size and a consent value.
 
-Until step 3 is done, nothing is sent: with JavaScript, pressing the button shows the "sending failed" message; without JavaScript, the browser shows an error page, because the placeholder is not a real address. Once connected, a browser without JavaScript posts the form to MailerLite itself, and the visitor sees MailerLite's reply instead of the Hebrew thank-you.
+Until step 3 is done, nothing reaches MailerLite: with JavaScript, pressing the button shows the "sending failed" message; without JavaScript, the browser posts the form to the placeholder address on this site, which answers with an error page. Once connected, a browser without JavaScript posts the form to MailerLite itself, and the visitor sees MailerLite's reply instead of the Hebrew thank-you.
 
 The `consent` field records the words `yes il-v1` and the time the form was sent, from the visitor's own device (no time when it is sent without JavaScript). MailerLite's own sign-up time is the reliable record. If the wording next to the tick-box ever changes, change `il-v1` to `il-v2` in that line, so the record shows which wording each person agreed to. The tick-box must stay unticked when the page opens.
+
+A size card pressed after a reservation has been sent brings the form back, with the new size ticked and the name and email kept. Sending it again replaces the size for that email in MailerLite (one size per email), and Umami counts a second sent form.
 
 **Counting visits (Umami).** The tag is in the `<head>` of `il/index.html`, commented out. The comment above it says how to switch it on with the website ID from Umami; choose the EU data region when signing up, because it cannot be changed later. It counts page views, clicks on a size card and sent forms, each with the size only. The name and the email are never sent to it. The `reserve.js` tag stays above the Umami tag, so a slow counter never holds the form back.
 
