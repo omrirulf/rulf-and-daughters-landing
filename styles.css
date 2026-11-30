@@ -721,16 +721,19 @@ a:hover {
   letter-spacing: 0;
 }
 
-/* English names and the email address inside Hebrew text stay in one piece.
-   Split over two lines, the two halves would read in the wrong order. */
+/* English names and the email address inside Hebrew text. They break only
+   when a whole line cannot hold them, so nothing sticks out of the page when
+   a visitor enlarges the text. (The brand name is written with no-break
+   spaces, so it stays in one piece whenever it fits.) */
 [dir="rtl"] bdi {
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 /* Headline, small jar photo, story. On a phone they follow one another; on a
    wide screen the photo sits beside the text. */
 .il-hero-grid {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
     "title"
     "photo"
@@ -755,6 +758,7 @@ a:hover {
 .il-photo {
   grid-area: photo;
   width: 10rem;
+  max-width: 100%;
 }
 
 .il-photo img {
@@ -793,11 +797,15 @@ a:hover {
   }
 }
 
-/* The two size cards, side by side at every width */
+/* The two size cards, side by side at every width. Only a visitor who has
+   enlarged the text so much that the words in a card would break gets them
+   one under the other. (The first line is for browsers too old for the
+   second.) */
 .size-cards {
   list-style: none;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.125rem), 1fr));
   gap: 0.75rem;
   max-width: 36rem;
 }
@@ -874,6 +882,7 @@ a:hover {
 
 .reserve-form {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
 }
 
@@ -950,6 +959,7 @@ a:hover {
   color: #8f2a1c;
   font-weight: 600;
   line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .field input[aria-invalid="true"] {
@@ -963,10 +973,13 @@ a:hover {
   outline-offset: 2px;
 }
 
+/* A marked control that has the keyboard focus keeps its error ring and
+   gets the focus ring outside it, so the two never look alike. */
 .option input[aria-invalid="true"]:focus-visible,
 .choice.has-error input:focus-visible {
   outline: 3px solid var(--accent);
-  outline-offset: 3px;
+  outline-offset: 5px;
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px #8f2a1c;
 }
 
 /* The page's button class on a real <button> */
@@ -1002,10 +1015,18 @@ a:hover {
   outline-offset: 0.75rem;
 }
 
+/* Windows high-contrast mode: background fills are removed there, so the
+   cards, the panel and the form's button get an outline instead (as the
+   page's other buttons do in section 15). */
 @media (forced-colors: active) {
   .size-card,
   .panel {
     border: 1px solid;
+  }
+
+  .reserve-form .button {
+    padding: calc(0.9rem - 2px) calc(1.5rem - 2px);
+    border: 2px solid;
   }
 }
 

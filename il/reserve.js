@@ -13,8 +13,9 @@
    All wording lives in index.html, not here. The address the form is sent
    to is the "action" of the <form> tag in index.html.
 
-   Without JavaScript the page still works: the cards are plain links to the
-   form, and the browser sends the form to MailerLite by itself.
+   Without JavaScript the cards are plain links to the form, and the browser
+   posts the form to the action address itself. Once the form is connected,
+   the visitor then sees MailerLite's reply instead of the Hebrew thank-you.
    ========================================================================== */
 
 (function () {
@@ -36,7 +37,7 @@
   var sizeInputs = form.querySelectorAll('input[type="radio"]');
 
   /* The address comes from the form tag. It is ready only once the
-     placeholder has been replaced with the number of the MailerLite form. */
+     placeholder has been replaced with the MailerLite address. */
   var endpoint = form.getAttribute('action') || '';
   var connected = /^https:\/\/assets\.mailerlite\.com\/jsonp\/\d+\/forms\/\d+\/subscribe$/.test(endpoint);
 
@@ -47,11 +48,26 @@
   var REPLY_FUNCTION = 'mlWebformSubmitted';
   var REPLY_WAIT = 15000; /* milliseconds before giving up */
 
+  var controls = [nameInput, emailInput, consentInput];
+  for (var r = 0; r < sizeInputs.length; r += 1) {
+    controls.push(sizeInputs[r]);
+  }
+
   var sending = false;
 
   /* The Hebrew messages replace the browser's own pop-up messages, which
      come in the language of the phone, not of the page. */
   form.noValidate = true;
+
+  /* Screen readers would otherwise call the empty size choice and the empty
+     tick-box "invalid" before anything has been typed. The attribute "required"
+     stays in the page for browsers without JavaScript. */
+  function markValid() {
+    for (var i = 0; i < controls.length; i += 1) {
+      controls[i].setAttribute('aria-invalid', 'false');
+    }
+  }
+  markValid();
 
   /* ---- Counting (Umami) ------------------------------------------------ */
 
@@ -79,6 +95,12 @@
   for (var c = 0; c < cardLinks.length; c += 1) {
     cardLinks[c].addEventListener('click', function () {
       var size = this.getAttribute('data-size');
+      /* After a reservation has been sent, a card brings the form back
+         (name and email kept) instead of the thank-you. */
+      if (!done.hidden) {
+        done.hidden = true;
+        body.hidden = false;
+      }
       chooseSize(size);
       count('size-card-click', size);
     });
@@ -98,32 +120,53 @@
   function clearError() {
     errorBox.hidden = true;
     errorBox.textContent = '';
-    var marked = form.querySelectorAll('[aria-invalid="true"]');
-    for (var i = 0; i < marked.length; i += 1) {
-      marked[i].removeAttribute('aria-invalid');
-      marked[i].removeAttribute('aria-describedby');
+    for (var i = 0; i < controls.length; i += 1) {
+      controls[i].removeAttribute('aria-describedby');
     }
+    markValid();
     sizeGroup.classList.remove('has-error');
     sizeGroup.removeAttribute('aria-describedby');
   }
 
+  /* The part of the form (a field, the size choice, the tick-box) that holds
+     an input. */
+  function formPart(element) {
+    while (element && element.parentNode !== form) {
+      element = element.parentNode;
+    }
+    return element;
+  }
+
   /* kind is "missing", "email" or "failed"; fields are the inputs to mark. */
   function showError(kind, fields) {
-    errorBox.textContent = errorBox.getAttribute('data-' + kind) || '';
-    errorBox.hidden = false;
-
     var first = null;
-    for (var i = 0; i < (fields || []).length; i += 1) {
-      var field = fields[i];
-      if (field === sizeGroup) {
+    var marked = [];
+    var i;
+    for (i = 0; i < (fields || []).length; i += 1) {
+      if (fields[i] === sizeGroup) {
         sizeGroup.classList.add('has-error');
         sizeGroup.setAttribute('aria-describedby', errorBox.id);
+        for (var s = 0; s < sizeInputs.length; s += 1) {
+          marked.push(sizeInputs[s]);
+        }
         first = first || sizeInputs[0];
       } else {
-        field.setAttribute('aria-invalid', 'true');
-        field.setAttribute('aria-describedby', errorBox.id);
-        first = first || field;
+        fields[i].setAttribute('aria-describedby', errorBox.id);
+        marked.push(fields[i]);
+        first = first || fields[i];
       }
+    }
+
+    /* The message goes right after the first part to fix, so it is on the
+       screen when that part gets the focus, also on a small or zoomed
+       screen. With nothing to fix, it goes just above the button. */
+    var part = first ? formPart(first) : null;
+    form.insertBefore(errorBox, part ? part.nextSibling : button);
+
+    errorBox.textContent = errorBox.getAttribute('data-' + kind) || '';
+    errorBox.hidden = false;
+    for (i = 0; i < marked.length; i += 1) {
+      marked[i].setAttribute('aria-invalid', 'true');
     }
     if (first) {
       first.focus();
@@ -160,6 +203,13 @@
       return Math.floor((1 + Math.random()) * 65536).toString(16).substring(1);
     }
     return part() + part() + '-' + part() + '-' + part() + '-' + part() + '-' + part() + part() + part();
+  }
+
+  /* Half of an emoji left on its own (some keyboards and apps leave one)
+     cannot be put in an address, so it is replaced with the sign for an
+     unknown character. */
+  function wellFormed(value) {
+    return String(value).replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|([^\uD800-\uDBFF]|^)[\uDC00-\uDFFF]/g, '$1�');
   }
 
   function setSending(on) {
@@ -221,7 +271,7 @@
     var timer;
 
     function add(name, value) {
-      parts.push(encodeURIComponent(name) + '=' + encodeURIComponent(value));
+      parts.push(encodeURIComponent(name) + '=' + encodeURIComponent(wellFormed(value)));
     }
 
     function finish(reply) {
@@ -230,8 +280,14 @@
       }
       finished = true;
       window.clearTimeout(timer);
-      /* A late reply must find a function to call, so leave an empty one. */
-      window[REPLY_FUNCTION] = function () {};
+      /* A reply can still come after the page has given up waiting. If it
+         says the reservation was saved, the thank-you replaces the message. */
+      window[REPLY_FUNCTION] = function (late) {
+        if (late && late.success && !sending && done.hidden) {
+          clearError();
+          showThanks(size);
+        }
+      };
       if (script.parentNode) {
         script.parentNode.removeChild(script);
       }
@@ -249,7 +305,8 @@
     add(nameInput.name, nameInput.value.trim());
     add(emailInput.name, emailInput.value.trim());
     add(sizeInputs[0].name, size);
-    /* The record of the tick: the wording version and the time. */
+    /* The record of the tick: the wording version and the time of sending,
+       from the visitor's own device. */
     add(consentInput.name, consentInput.value + ' ' + new Date().toISOString());
     add('ml-submit', '1');
     add('anticsrf', 'true');
@@ -263,6 +320,11 @@
       finish(reply || {});
     };
     script.onerror = function () {
+      finish(null);
+    };
+    /* "load" comes after the reply has run. If the reply did not call
+       REPLY_FUNCTION, it was not an answer the page can use. */
+    script.onload = function () {
       finish(null);
     };
     timer = window.setTimeout(function () {
@@ -286,11 +348,16 @@
     }
     if (!connected) {
       if (window.console && window.console.warn) {
-        window.console.warn('The reservation form is not connected to MailerLite yet: put the form number in the action of the form tag.');
+        window.console.warn('The reservation form is not connected to MailerLite yet: put the MailerLite address in the action of the form tag.');
       }
       showError('failed');
       return;
     }
-    send();
+    try {
+      send();
+    } catch (error) {
+      setSending(false);
+      showError('failed');
+    }
   });
 })();

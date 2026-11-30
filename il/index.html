@@ -36,6 +36,9 @@
 
   <link rel="stylesheet" href="../styles.css">
 
+  <!-- The form and the click counting on this page. MailerLite's own script is not loaded here. This tag stays above the Umami tag, so a slow counter never holds the form back. -->
+  <script defer src="reserve.js"></script>
+
   <!--
     =====================================================================
     UMAMI VISIT COUNTER — PLACEHOLDER (inactive: the tag below is commented out)
@@ -46,28 +49,29 @@
     (event "reserve-submit" with the size). The events are sent by
     reserve.js. It never sends the name or the email.
 
-    To switch it on: in Umami, open Websites, pick the website, press
-    Edit, and copy the website ID. Then, in the line between the two
-    marked lines below, replace PASTE-UMAMI-WEBSITE-ID with it, and delete
-    the two marked lines (each says "delete this whole line").
+    When signing up to Umami, choose the EU data region (it cannot be
+    changed later). To switch it on: in Umami, open Websites, pick the
+    website, press Edit, and copy the website ID. Then, on the <script>
+    line below, put the ID in data-website-id in place of the placeholder,
+    and delete the line just above it and the line just below it (both are
+    marked UMAMI). Check that the src matches the tracking code Umami
+    shows.
 
-    Until then nothing is counted and nothing is sent anywhere.
+    Until then nothing is counted.
 
-    If you ever change the counting tool, update the paragraph about it in
-    the Hebrew section of privacy.html.
+    When it is switched on, read again the notice beside the form below
+    and the Hebrew section of privacy.html, which describe it. If you ever
+    change the counting tool, update them.
   -->
   <!-- UMAMI: delete this whole line to switch the counter on
   <script defer src="https://cloud.umami.is/script.js" data-website-id="PASTE-UMAMI-WEBSITE-ID"></script>
   UMAMI: delete this whole line to switch the counter on -->
-
-  <!-- The form and the click counting on this page. No other script is loaded. -->
-  <script defer src="reserve.js"></script>
 </head>
 <body>
 
   <header class="site-header">
     <div class="wrap">
-      <p class="wordmark"><bdi lang="en" dir="ltr">Rulf <span class="amp">&amp;</span> Daughters</bdi></p>
+      <p class="wordmark"><bdi lang="en" dir="ltr">Rulf&nbsp;<span class="amp">&amp;</span>&nbsp;Daughters</bdi></p>
     </div>
   </header>
 
@@ -114,10 +118,11 @@
     <!--
       Each card's button is a plain link to the form in Section 3. reserve.js
       also ticks the matching size in the form and counts the click.
-      If a size or a price changes, change it in the card, in the matching
-      option in the form below, and in the description at the top of this
-      file (three places). The data-size value on the button must stay the
-      same as the value of the matching option in the form.
+      Each price appears only on its card. Each size appears on its card
+      (heading, button text and data-size), in the matching option in the
+      form below (text and value), and in the description at the top of
+      this file (three times). The data-size value on the button must stay
+      the same as the value of the matching option in the form.
       Prices are estimates: both cards must keep the label "מחיר משוער".
     -->
     <section id="sizes" class="section section--tint" aria-labelledby="sizes-title">
@@ -129,15 +134,15 @@
         <div class="split-body">
           <ul class="size-cards" role="list">
             <li class="size-card">
-              <h3>30&nbsp;גרם</h3>
+              <h3>30 גרם</h3>
               <p class="size-price"><span class="size-amount">כ־49&nbsp;₪</span> <span class="size-label">מחיר משוער</span></p>
-              <a class="button" href="#reserve" data-size="30g">שמרו לי 30&nbsp;גרם</a>
+              <a class="button" href="#reserve" data-size="30g">שמרו לי 30 גרם</a>
             </li>
 
             <li class="size-card">
-              <h3>60&nbsp;גרם</h3>
+              <h3>60 גרם</h3>
               <p class="size-price"><span class="size-amount">כ־75&nbsp;₪</span> <span class="size-label">מחיר משוער</span></p>
-              <a class="button" href="#reserve" data-size="60g">שמרו לי 60&nbsp;גרם</a>
+              <a class="button" href="#reserve" data-size="60g">שמרו לי 60 גרם</a>
             </li>
           </ul>
 
@@ -151,23 +156,34 @@
       RESERVATION FORM — sends to MailerLite. No payment of any kind.
 
       PLACEHOLDER: the form is not connected yet. In the <form> line below,
-      PASTE-MAILERLITE-FORM-ID stands where the number of the MailerLite
-      form goes. Until it is replaced, pressing the button shows the
-      "sending failed" message and nothing is sent.
+      the action holds a placeholder where the MailerLite address goes:
+      https://assets.mailerlite.com/jsonp/2831291/forms/NUMBER/subscribe,
+      with the number of the MailerLite form in place of NUMBER.
+      Until then nothing is sent: with JavaScript, pressing the button
+      shows the "sending failed" message; without JavaScript, the browser
+      shows an error page, because the placeholder is not a real address.
+      Once connected, a browser without JavaScript posts the form to
+      MailerLite itself, and the visitor sees MailerLite's reply instead of
+      the Hebrew thank-you.
 
       How it is set up in MailerLite:
       - A group called IL-reserve, and an embedded form that adds people to it.
       - Two custom fields of type Text, both added to that form: "size" and
         "consent". The form on this page fills "size" with 30g or 60g, and
-        "consent" with the words "yes il-v1" and the time the box was ticked.
+        "consent" with the words "yes il-v1" and the time the form was sent,
+        from the visitor's own device (no time when it is sent without
+        JavaScript). MailerLite's own sign-up time is the reliable record.
         If the wording next to the tick-box below ever changes, change il-v1
         to il-v2 in the tick-box line, so the record shows which wording
         each person agreed to.
       - The name="fields[...]" values below must match the field keys of
-        that MailerLite form.
+        that MailerLite form (the size key is on both size options).
+      - In the MailerLite form's settings, reCAPTCHA, the confirmation
+        checkbox and the custom success page stay off.
       - If the MailerLite form asks people to confirm by email first (double
-        opt-in), set data-double-optin="true" in the <form> line. The page
-        then shows the second thank-you message.
+        opt-in, which is on by default for new MailerLite forms), set
+        data-double-optin="true" in the <form> line. The page then shows
+        the second thank-you message.
 
       The tick-box is left unticked on purpose: the person has to tick it.
       The three messages a person can see when something goes wrong are in
@@ -183,7 +199,7 @@
             </div>
 
             <div class="split-body">
-              <form id="reserve-form" class="reserve-form" action="https://assets.mailerlite.com/jsonp/2831291/forms/PASTE-MAILERLITE-FORM-ID/subscribe" method="post" data-double-optin="false">
+              <form id="reserve-form" class="reserve-form" action="PASTE-MAILERLITE-ADDRESS" method="post" data-double-optin="false">
                 <div class="field">
                   <label for="reserve-name">שם</label>
                   <input id="reserve-name" name="fields[name]" type="text" autocomplete="name" required>
@@ -202,7 +218,7 @@
                   </div>
                 </fieldset>
 
-                <label class="option consent"><input id="reserve-consent" type="checkbox" name="fields[consent]" value="yes il-v1" required> <span>אפשר לשלוח לי אימייל מ־<bdi lang="en" dir="ltr">Rulf &amp; Daughters</bdi> לגבי ההזמנה שלי וכשהקרם ייצא למכירה.</span></label>
+                <label class="option consent"><input id="reserve-consent" type="checkbox" name="fields[consent]" value="yes il-v1" required> <span>אפשר לשלוח לי אימייל מ־<bdi lang="en" dir="ltr">Rulf&nbsp;&amp;&nbsp;Daughters</bdi> לגבי ההזמנה שלי וכשהקרם ייצא למכירה.</span></label>
 
                 <input type="hidden" name="ml-submit" value="1">
                 <input type="hidden" name="anticsrf" value="true">
@@ -238,7 +254,7 @@
   <footer class="site-footer">
     <div class="wrap">
       <!-- The contact email is plain text (no mailto link), as on the English page. -->
-      <p><bdi lang="en" dir="ltr">Rulf &amp; Daughters</bdi> הוא הקרם של עומרי רולף, אבא וכימאי. <bdi dir="ltr">hello@rulfanddaughters.com</bdi></p>
+      <p><bdi lang="en" dir="ltr">Rulf&nbsp;&amp;&nbsp;Daughters</bdi> הוא הקרם של עומרי רולף, אבא וכימאי. <bdi dir="ltr">hello@rulfanddaughters.com</bdi></p>
 
       <p>מוצר קוסמטי, לא תרופה. מכיל לנולין. לשימוש חיצוני בלבד. לפני השימוש הראשון יש לנסות על אזור קטן בעור.</p>
 

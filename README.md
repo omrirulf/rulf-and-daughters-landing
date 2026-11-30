@@ -1,6 +1,6 @@
 # Rulf & Daughters landing page
 
-The landing page for rulfanddaughters.com, a reservation page in Hebrew for Israel, and a short privacy page. Plain HTML and CSS: no framework and no build step. There are two pieces of JavaScript: the MailerLite snippet that loads the waitlist form on the English page, and one small file that runs the form on the Hebrew page.
+The landing page for rulfanddaughters.com, a reservation page in Hebrew for Israel, and a short privacy page. Plain HTML and CSS: no framework and no build step. There are two pieces of JavaScript: the MailerLite snippet that loads the waitlist form on the English page, and one small file that runs the form on the Hebrew page (plus the Umami counter on the Hebrew page, once it is switched on).
 
 | File | What it is |
 | --- | --- |
@@ -42,22 +42,22 @@ The privacy page says the email is used only to write about this cream, is never
 
 **Copy.** All the wording is in `il/index.html`, including the messages a person sees when the form is incomplete or cannot be sent (they are in the `data-` attributes of the paragraph with `id="reserve-error"`). The sentence under the form's button is fixed wording. The comments in the file mark each part.
 
-**Sizes and prices.** Each size and its price appear in three places in `il/index.html`: the card, the matching option in the form, and the description at the top of the file (three times there). The prices are estimates, so both cards keep the label "מחיר משוער".
+**Sizes and prices.** Each price appears only on its card in `il/index.html`. Each size appears on its card (heading, button text and `data-size`), in the matching option in the form (text and value), and in the description at the top of the file (three times there). The prices are estimates, so both cards keep the label "מחיר משוער".
 
 **The form.** It is written in the page itself and sent to MailerLite by `il/reserve.js`. MailerLite's own script is not loaded on this page. To connect it:
 
 1. In MailerLite, create a group called `IL-reserve` and two custom fields of type Text, `size` and `consent`.
-2. Create an embedded form that adds people to `IL-reserve`, and add the fields Name, size and consent to it. Its texts and design do not matter, because the page does not show MailerLite's version of the form.
-3. Put the number of that form in the `action` of the `<form>` tag in `il/index.html`, in place of `PASTE-MAILERLITE-FORM-ID`. The number is the `id` shown at `https://assets.mailerlite.com/jsonp/2831291/forms/CODE`, where CODE is the form's `data-form` code from MailerLite.
-4. If the form's field keys are not exactly `size` and `consent`, change the two `name="fields[...]"` values in `il/index.html` to match.
+2. Create an embedded form that adds people to `IL-reserve`, and add the fields Name, size and consent to it. Its texts and design do not matter, because the page does not show MailerLite's version of the form. In the form's settings, leave reCAPTCHA, the confirmation checkbox and the custom success page off. Double opt-in (a confirmation email before someone joins) is on by default for new MailerLite forms: switch it off, or keep it and do step 5.
+3. In the `action` of the `<form>` tag in `il/index.html`, replace the placeholder with `https://assets.mailerlite.com/jsonp/2831291/forms/NUMBER/subscribe`, where NUMBER is the number of that form. The number is the `id` shown at `https://assets.mailerlite.com/jsonp/2831291/forms/CODE`, where CODE is the form's `data-form` code from MailerLite.
+4. If the form's field keys are not exactly `size` and `consent`, change `name="fields[size]"` on both size options and `name="fields[consent]"` on the tick-box (three places) in `il/index.html` to match.
 5. If the MailerLite form asks people to confirm by email first (double opt-in), set `data-double-optin="true"` on the `<form>` tag, so the page shows the matching thank-you message.
 6. Make one real sign-up on the live page, and check in MailerLite that the person is in `IL-reserve` with a size and a consent value.
 
-Until step 3 is done, pressing the button shows the "sending failed" message and nothing is sent.
+Until step 3 is done, nothing is sent: with JavaScript, pressing the button shows the "sending failed" message; without JavaScript, the browser shows an error page, because the placeholder is not a real address. Once connected, a browser without JavaScript posts the form to MailerLite itself, and the visitor sees MailerLite's reply instead of the Hebrew thank-you.
 
-The `consent` field records the words `yes il-v1` and the time the box was ticked. If the wording next to the tick-box ever changes, change `il-v1` to `il-v2` in that line, so the record shows which wording each person agreed to. The tick-box must stay unticked when the page opens.
+The `consent` field records the words `yes il-v1` and the time the form was sent, from the visitor's own device (no time when it is sent without JavaScript). MailerLite's own sign-up time is the reliable record. If the wording next to the tick-box ever changes, change `il-v1` to `il-v2` in that line, so the record shows which wording each person agreed to. The tick-box must stay unticked when the page opens.
 
-**Counting visits (Umami).** The tag is in the `<head>` of `il/index.html`, commented out. The comment above it says how to switch it on with the website ID from Umami. It counts page views, clicks on a size card and sent forms, each with the size only. The name and the email are never sent to it.
+**Counting visits (Umami).** The tag is in the `<head>` of `il/index.html`, commented out. The comment above it says how to switch it on with the website ID from Umami; choose the EU data region when signing up, because it cannot be changed later. It counts page views, clicks on a size card and sent forms, each with the size only. The name and the email are never sent to it. The `reserve.js` tag stays above the Umami tag, so a slow counter never holds the form back.
 
 **The photo.** `photos/jar-small.jpg` is a cut-out of the jar from `texture-hands.jpg`, shown small, with nothing beside it that gives away the jar's size. It is also the picture shown when the Hebrew page's link is shared. The other three photos are not used on the Hebrew page, because in them the jar looks larger than the 30 g and 60 g jars on offer.
 
