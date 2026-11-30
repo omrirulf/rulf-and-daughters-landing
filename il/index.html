@@ -7,7 +7,7 @@
   <!-- META — for title tag, meta description, OG and Twitter tags -->
   <!-- The title and description appear three times each below (page, Open Graph, Twitter). Keep all three identical. -->
   <title>קרם לחות עשיר בצנצנת קטנה | Rulf &amp; Daughters</title>
-  <meta name="description" content="קרם לחות עשיר, שאבא וכימאי התחיל להכין בבית לבנות שלו, ועכשיו אפשר לשמור ממנו צנצנת קטנה של 30 או 60 גרם, בלי תשלום ובלי התחייבות.">
+  <meta name="description" content="קרם לחות עשיר, שאבא וכימאי התחיל להכין בבית לבנות שלו. אפשר לשמור מקום ברשימה לצנצנת קטנה של 30 או 60 גרם, בלי תשלום ובלי התחייבות.">
   <link rel="canonical" href="https://rulfanddaughters.com/il/">
   <meta name="theme-color" content="#faf6ef">
 
@@ -17,7 +17,7 @@
   <meta property="og:locale" content="he_IL">
   <meta property="og:url" content="https://rulfanddaughters.com/il/">
   <meta property="og:title" content="קרם לחות עשיר בצנצנת קטנה | Rulf &amp; Daughters">
-  <meta property="og:description" content="קרם לחות עשיר, שאבא וכימאי התחיל להכין בבית לבנות שלו, ועכשיו אפשר לשמור ממנו צנצנת קטנה של 30 או 60 גרם, בלי תשלום ובלי התחייבות.">
+  <meta property="og:description" content="קרם לחות עשיר, שאבא וכימאי התחיל להכין בבית לבנות שלו. אפשר לשמור מקום ברשימה לצנצנת קטנה של 30 או 60 גרם, בלי תשלום ובלי התחייבות.">
   <meta property="og:image" content="https://rulfanddaughters.com/photos/jar-small.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="480">
@@ -27,7 +27,7 @@
   <!-- Twitter / X card -->
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="קרם לחות עשיר בצנצנת קטנה | Rulf &amp; Daughters">
-  <meta name="twitter:description" content="קרם לחות עשיר, שאבא וכימאי התחיל להכין בבית לבנות שלו, ועכשיו אפשר לשמור ממנו צנצנת קטנה של 30 או 60 גרם, בלי תשלום ובלי התחייבות.">
+  <meta name="twitter:description" content="קרם לחות עשיר, שאבא וכימאי התחיל להכין בבית לבנות שלו. אפשר לשמור מקום ברשימה לצנצנת קטנה של 30 או 60 גרם, בלי תשלום ובלי התחייבות.">
   <meta name="twitter:image" content="https://rulfanddaughters.com/photos/jar-small.jpg">
   <meta name="twitter:image:alt" content="צנצנת זכוכית פתוחה של קרם Rulf &amp; Daughters על משטח עץ.">
 
@@ -106,7 +106,7 @@
 
           <p>הצנצנת קטנה בכוונה. הקרם עשיר, ולא צריך ממנו הרבה. זאת צנצנת ששומרים עליה ותמיד יודעים איפה היא. פותחים אותה רק כשצריך, כשהעור יבש. לוקחים קצת וסוגרים.</p>
 
-          <p>עכשיו אני רוצה שהקרם יגיע גם למשפחות אחרות: אותו מתכון, כמויות קטנות, חומרי גלם שאני בוחר בעצמי. עוד לא התחלתי למכור אותו. קודם אני צריך לדעת כמה להכין, ואשמח לשמור צנצנת גם לך.</p>
+          <p>עכשיו אני רוצה שהקרם יגיע גם למשפחות אחרות, באותו מתכון. עוד לא התחלתי למכור. קודם אני צריך לדעת כמה להכין, ואשמח לשמור מקום ברשימה גם לך.</p>
 
           <!-- WHAT IT IS — one line. Cosmetic wording only. -->
           <p class="il-what">קרם לחות עשיר שמרכך ומחליק עור יבש. מספיק קצת, כשצריך.</p>
@@ -117,7 +117,9 @@
     <!-- SECTION 2 — THE TWO SIZES -->
     <!--
       Each card's button is a plain link to the form in Section 3. reserve.js
-      also ticks the matching size in the form and counts the click.
+      also ticks the matching size in the form and counts the click. The
+      size at the end of each button is read out by screen readers only
+      (class "visually-hidden"); on screen it is the card's heading.
       Each price appears only on its card. Each size appears on its card
       (heading, button text and data-size), in the matching option in the
       form below (text and value), and in the description at the top of
@@ -136,13 +138,13 @@
             <li class="size-card">
               <h3>30 גרם</h3>
               <p class="size-price"><span class="size-amount">כ־49&nbsp;₪</span> <span class="size-label">מחיר משוער</span></p>
-              <a class="button" href="#reserve" data-size="30g">שמרו לי 30 גרם</a>
+              <a class="button" href="#reserve" data-size="30g">שמרו לי מקום<span class="visually-hidden"> ל־30&nbsp;גרם</span></a>
             </li>
 
             <li class="size-card">
               <h3>60 גרם</h3>
               <p class="size-price"><span class="size-amount">כ־75&nbsp;₪</span> <span class="size-label">מחיר משוער</span></p>
-              <a class="button" href="#reserve" data-size="60g">שמרו לי 60 גרם</a>
+              <a class="button" href="#reserve" data-size="60g">שמרו לי מקום<span class="visually-hidden"> ל־60&nbsp;גרם</span></a>
             </li>
           </ul>
 
@@ -195,7 +197,7 @@
         <div class="panel">
           <div id="reserve-body" class="split">
             <div class="split-head">
-              <h2 id="reserve-title">נשמור לך צנצנת</h2>
+              <h2 id="reserve-title">נשמור לך מקום ברשימה</h2>
               <p class="reserve-intro">ממלאים כמה פרטים ובוחרים גודל, בלי תשלום ובלי התחייבות.</p>
             </div>
 
@@ -212,7 +214,7 @@
                 </div>
 
                 <fieldset id="reserve-size" class="choice">
-                  <legend>איזו צנצנת לשמור לך?</legend>
+                  <legend>איזה גודל לרשום לך?</legend>
                   <div class="choice-row">
                     <label class="option"><input type="radio" name="fields[size]" value="30g" required> <span>30&nbsp;גרם</span></label>
                     <label class="option"><input type="radio" name="fields[size]" value="60g"> <span>60&nbsp;גרם</span></label>
@@ -227,15 +229,17 @@
                 <p id="reserve-error" class="form-error" role="alert" hidden
                    data-missing="משהו חסר. צריך למלא שם ואימייל, לבחור גודל ולסמן שאפשר ליצור איתך קשר."
                    data-email="כתובת האימייל לא נראית תקינה. כדאי לבדוק אותה שוב."
-                   data-failed="משהו השתבש, והפרטים לא נשלחו. אפשר לנסות שוב בעוד רגע, או לכתוב לנו: hello@rulfanddaughters.com"></p>
+                   data-failed="משהו השתבש, ולא הצלחנו לוודא שהפרטים התקבלו. אפשר לנסות שוב בעוד רגע, או לכתוב לנו: hello@rulfanddaughters.com"></p>
 
-                <button class="button" type="submit">שמרו לי צנצנת</button>
+                <button class="button" type="submit" data-sending="שולחים…">שמרו לי מקום</button>
+                <!-- While the form is being sent, the button shows the words in its data-sending attribute, and they are read out to screen-reader users from this line, which is otherwise empty and not shown. -->
+                <span id="reserve-sending" class="visually-hidden" role="status"></span>
 
                 <!-- This sentence is fixed wording. Do not change it. -->
                 <p class="reserve-promise">ההזמנה אינה מחייבת ואינה כוללת תשלום. נעדכן אותך כשהמוצר יהיה זמין.</p>
 
                 <!-- PRIVACY NOTICE BESIDE THE FORM. Israeli privacy law asks for these points next to the form itself, so keep all of them if the wording is edited. The last word links to the Hebrew section of the privacy page. -->
-                <p class="small-print">הפרטים נמסרים מרצונך, ואין חובה חוקית למסור אותם. בלי שם ואימייל לא נוכל לשמור לך צנצנת. נשתמש בהם רק כדי ליצור איתך קשר לגבי ההזמנה, לעדכן אותך כשהקרם ייצא למכירה ולדעת כמה צנצנות להכין. הפרטים נשמרים אצל <bdi lang="en" dir="ltr">MailerLite</bdi>, שירות הדיוור שלנו, בשרתים באיחוד האירופי, ואנחנו לא מעבירים אותם לאף אחד אחר. האחראי למידע הוא עומרי רולף. זכותך לעיין בפרטים שלך ולבקש לתקן אותם: <bdi dir="ltr">hello@rulfanddaughters.com</bdi>. <a href="../privacy.html#he">פרטיות</a></p>
+                <p class="small-print">הפרטים נמסרים מרצונך, ואין חובה חוקית למסור אותם. בלי שם ואימייל לא נוכל לשמור לך מקום ברשימה. נשתמש בהם רק כדי ליצור איתך קשר לגבי ההזמנה, לעדכן אותך כשהקרם ייצא למכירה ולדעת כמה צנצנות להכין. הפרטים נשמרים אצל <bdi lang="en" dir="ltr">MailerLite</bdi>, שירות הדיוור שלנו, בשרתים באיחוד האירופי, ואנחנו לא מעבירים את השם והאימייל לאף אחד אחר. האחראי למידע הוא עומרי רולף. זכותך לעיין בפרטים שלך ולבקש לתקן אותם: <bdi dir="ltr">hello@rulfanddaughters.com</bdi>. <a href="../privacy.html#he">פרטיות</a></p>
               </form>
             </div>
           </div>
@@ -259,7 +263,7 @@
 
       <p>מוצר קוסמטי, לא תרופה. מכיל לנולין. לשימוש חיצוני בלבד. לפני השימוש הראשון יש לנסות על אזור קטן בעור.</p>
 
-      <p>הקרם עדיין לא למכירה. ההזמנה רק שומרת לך צנצנת, ואינה מחייבת לקנות.</p>
+      <p>הקרם עדיין לא למכירה. ההזמנה רק שומרת לך מקום ברשימה, ואינה מחייבת לקנות.</p>
 
       <p>משהו בדף לא נגיש לך? אפשר לכתוב לנו ונטפל בזה: <bdi dir="ltr">hello@rulfanddaughters.com</bdi></p>
 

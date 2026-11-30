@@ -34,6 +34,8 @@
   var sizeGroup = document.getElementById('reserve-size');
   var consentInput = document.getElementById('reserve-consent');
   var button = form.querySelector('button[type="submit"]');
+  var buttonText = button.textContent;
+  var sendingStatus = document.getElementById('reserve-sending');
   var sizeInputs = form.querySelectorAll('input[type="radio"]');
 
   /* The address comes from the form tag. It is ready only once the
@@ -244,13 +246,23 @@
     });
   }
 
+  /* While sending, the button shows the words in its data-sending
+     attribute, and the same words are read out to screen-reader users. */
   function setSending(on) {
+    var words = button.getAttribute('data-sending') || '';
     sending = on;
     form.classList.toggle('is-sending', on);
     if (on) {
       button.setAttribute('aria-disabled', 'true');
+      if (words) {
+        button.textContent = words;
+      }
     } else {
       button.removeAttribute('aria-disabled');
+      button.textContent = buttonText;
+    }
+    if (sendingStatus) {
+      sendingStatus.textContent = on ? words : '';
     }
   }
 
