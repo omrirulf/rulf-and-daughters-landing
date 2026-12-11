@@ -157,17 +157,9 @@
     <!--
       RESERVATION FORM — sends to MailerLite. No payment of any kind.
 
-      PLACEHOLDER: the form is not connected yet. In the <form> line below,
-      the action holds a placeholder where the MailerLite address goes:
-      https://assets.mailerlite.com/jsonp/2831291/forms/NUMBER/subscribe,
-      with the number of the MailerLite form in place of NUMBER.
-      Until then nothing reaches MailerLite: with JavaScript, pressing the
-      button shows the "sending failed" message; without JavaScript, the
-      browser posts the form to the placeholder address on this site,
-      which answers with an error page.
-      Once connected, a browser without JavaScript posts the form to
-      MailerLite itself, and the visitor sees MailerLite's reply instead of
-      the Hebrew thank-you.
+      The form action points to the embedded IL-reserve form in MailerLite.
+      Without JavaScript, the browser posts directly to MailerLite and
+      shows MailerLite's reply instead of the Hebrew thank-you.
 
       How it is set up in MailerLite:
       - A group called IL-reserve, and an embedded form that adds people to it.
@@ -203,7 +195,7 @@
             </div>
 
             <div class="split-body">
-              <form id="reserve-form" class="reserve-form" action="PASTE-MAILERLITE-ADDRESS" method="post" data-double-optin="false">
+              <form id="reserve-form" class="reserve-form" action="https://assets.mailerlite.com/jsonp/2831291/forms/206562071026861598/subscribe" method="post" data-double-optin="true">
                 <div class="field">
                   <label for="reserve-name">שם</label>
                   <input id="reserve-name" name="fields[name]" type="text" autocomplete="name" required>
