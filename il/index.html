@@ -41,31 +41,14 @@
 
   <!--
     =====================================================================
-    UMAMI VISIT COUNTER — PLACEHOLDER (inactive: the tag below is commented out)
+    UMAMI VISIT COUNTER (EU analytics storage)
     =====================================================================
-    Umami counts visits and clicks without cookies. This page sends it
-    three things: the page view (Umami does that by itself), a click on a
-    size card (event "size-card-click" with the size), and a sent form
-    (event "reserve-submit" with the size). The events are sent by
-    reserve.js. It never sends the name or the email.
-
-    When signing up to Umami, choose the EU data region (it cannot be
-    changed later). To switch it on: in Umami, open Websites, pick the
-    website, press Edit, and copy the website ID. Then, on the <script>
-    line below, put the ID in data-website-id in place of the placeholder,
-    and delete the line just above it and the line just below it (both are
-    marked UMAMI). Check that the src matches the tracking code Umami
-    shows.
-
-    Until then nothing is counted.
-
-    When it is switched on, read again the notice beside the form below
-    and the Hebrew section of privacy.html, which describe it. If you ever
-    change the counting tool, update them.
+    The tag is on the Hebrew page only and runs only on the production domain.
+    It counts page views, size-card clicks and successful form submissions.
+    The latter two events send only the selected size, not the signup fields.
+    The Hebrew privacy notice describes both services.
   -->
-  <!-- UMAMI: delete this whole line to switch the counter on
-  <script defer src="https://cloud.umami.is/script.js" data-website-id="PASTE-UMAMI-WEBSITE-ID"></script>
-  UMAMI: delete this whole line to switch the counter on -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="272bdaa9-0bda-404d-88d6-00114bc844a4" data-domains="rulfanddaughters.com" data-exclude-search="true" data-exclude-hash="true"></script>
 </head>
 <body>
 
