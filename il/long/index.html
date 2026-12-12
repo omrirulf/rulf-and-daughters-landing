@@ -22,6 +22,7 @@
     .callout {border-left-width: 1px; border-inline-start: 3px solid var(--accent);}
     .pull-quote {padding: .25rem 1.25rem .25rem 0; border: 0; border-inline-start: 2px solid var(--accent);}
     .pull-quote, .item-name {font-family: var(--sans);}
+    #ingredients .item-name bdi {display: inline-block;}
     .mark-list {padding-left: 0; padding-inline-start: 1.25rem;}
     figcaption {margin-top: .5rem; color: var(--ink-soft); font-size: .875rem;}
   </style>
@@ -73,19 +74,85 @@
     <section id="ingredients" class="section section--tint" aria-labelledby="ingredients-title">
       <div class="wrap split">
         <div class="split-head">
-          <h2 id="ingredients-title">איך קוראים רשימת רכיבים</h2>
+          <h2 id="ingredients-title">מה יש בקרם, ומה עושה כל רכיב</h2>
           <figure class="photo">
             <img src="../../photos/ingredients-flatlay.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="צנצנת לצד קעריות וחומרי גלם על שולחן עץ.">
             <figcaption>הדמיה להמחשה, לא רשימת רכיבים</figcaption>
           </figure>
         </div>
         <div class="split-body">
-          <p>ברשימת רכיבים של קרם יש לפעמים שמות שלא אומרים הרבה במבט ראשון. לי קל יותר להבין אותה כשאני מסתכל על התפקיד של כל רכיב במתכון.</p>
+          <p>בקרם יש מים, שמנים, חומרים שעוזרים להם להישאר מעורבבים וחומרים שעוזרים לשמור על הקרם. הנה הרכיבים במתכון שלי ומה שכל אחד מהם עושה.</p>
           <ul class="ingredient-list" role="list">
-            <li><p class="item-name">מים ושמנים</p><p class="item-detail">שני סוגי חומרי גלם שבדרך כלל לא מתערבבים לבד.</p></li>
-            <li><p class="item-name">חומרים מחברים</p><p class="item-detail">עוזרים למים ולשמנים להישאר מעורבבים. על תוויות קוראים להם גם מתחלבים.</p></li>
-            <li><p class="item-name">חומרים משמרים</p><p class="item-detail">בקרמים שמכילים מים משתמשים בשימור כדי למנוע קלקול.</p></li>
+            <li>
+              <p class="item-name">מים <bdi lang="en" dir="ltr">(Water)</bdi></p>
+              <p class="item-detail">בסיס הקרם. זו אמולסיה על בסיס מים, ולכן מים הם הרכיב העיקרי במתכון.</p>
+            </li>
+            <li>
+              <p class="item-name">לנולין <bdi lang="en" dir="ltr">(Lanolin)</bdi>, <bdi dir="ltr">10%</bdi></p>
+              <p class="item-detail">שעווה שמופקת מצמר כבשים. היא נשארת על פני העור ומשאירה אותו רך. <a href="#lanolin">עוד על לנולין בהמשך.</a></p>
+            </li>
+            <li>
+              <p class="item-name">חמאת שיאה <bdi lang="en" dir="ltr">(Shea butter)</bdi>, <bdi dir="ltr">6%</bdi></p>
+              <p class="item-detail">חמאה צמחית עשירה מאגוזי שיאה. מרככת את העור ונותנת לקרם מרקם עשיר.</p>
+            </li>
+            <li>
+              <p class="item-name">שיבולת שועל קולואידלית <bdi lang="en" dir="ltr">(Colloidal oats)</bdi>, <bdi dir="ltr">2%</bdi></p>
+              <p class="item-detail">שיבולת שועל שנטחנה לאבקה דקה ונשארת מפוזרת בקרם. מוסיפה תחושה רכה ומשיית.</p>
+            </li>
+            <li>
+              <p class="item-name">שמן חוחובה <bdi lang="en" dir="ltr">(Jojoba oil)</bdi>, <bdi dir="ltr">2%</bdi></p>
+              <p class="item-detail">שעווה נוזלית קלה מזרעי חוחובה. נמרחת בקלות בלי להשאיר תחושה שמנונית.</p>
+            </li>
+            <li>
+              <p class="item-name">גליצרין <bdi lang="en" dir="ltr">(Glycerin)</bdi></p>
+              <p class="item-detail">מושך מים אל פני העור ומפחית את תחושת היובש והמתיחות.</p>
+            </li>
+            <li>
+              <p class="item-name">חמאת קקאו <bdi lang="en" dir="ltr">(Cocoa butter)</bdi></p>
+              <p class="item-detail">חמאה צמחית מוצקה שנמסה בטמפרטורת העור. מעשירה את המרקם ועוזרת לקרם להימרח בקלות.</p>
+            </li>
+            <li>
+              <p class="item-name">די־פנתנול <bdi lang="en" dir="ltr">(D-panthenol)</bdi></p>
+              <p class="item-detail">פרו־ויטמין <bdi lang="en" dir="ltr">B5</bdi>. עוזר לשמור על לחות בשכבה החיצונית של העור ומשאיר תחושה רכה.</p>
+            </li>
+            <li>
+              <p class="item-name">ויטמין <bdi lang="en" dir="ltr">E</bdi> <bdi lang="en" dir="ltr">(Tocopherol)</bdi></p>
+              <p class="item-detail">נוגד חמצון. עוזר להגן על השמנים בקרם מפני חמצון.</p>
+            </li>
+            <li>
+              <p class="item-name">גליצריל סטארט <bdi lang="en" dir="ltr">(Glyceryl stearate SE; GMS SE)</bdi></p>
+              <p class="item-detail">מתחלב. עוזר למים ולשמנים להישאר מעורבבים בקרם אחיד.</p>
+            </li>
+            <li>
+              <p class="item-name">חומצה סטארית <bdi lang="en" dir="ltr">(Stearic acid)</bdi></p>
+              <p class="item-detail">חומצת שומן שמקורה בשומנים צמחיים. מסמיכה את הקרם ועוזרת לייצב את האמולסיה.</p>
+            </li>
+            <li>
+              <p class="item-name">צטיל אלכוהול <bdi lang="en" dir="ltr">(Cetyl alcohol)</bdi></p>
+              <p class="item-detail">אלכוהול שומני במרקם שעוותי, לא מהסוג המייבש. נותן לקרם מרקם חלק וקרמי.</p>
+            </li>
+            <li>
+              <p class="item-name">חומצה לקטית <bdi lang="en" dir="ltr">(Lactic acid)</bdi></p>
+              <p class="item-detail">משמשת לכיוון הקרם לערך של <bdi lang="en" dir="ltr">pH 5</bdi>, ערך קרוב לחומציות הטבעית של העור.</p>
+            </li>
+            <li>
+              <p class="item-name">נתרן לקטט <bdi lang="en" dir="ltr">(Sodium lactate)</bdi></p>
+              <p class="item-detail">יחד עם החומצה הלקטית, עוזר לשמור על חומציות יציבה לאורך זמן.</p>
+            </li>
+            <li>
+              <p class="item-name">אדט״א דו־נתרני <bdi lang="en" dir="ltr">(Disodium EDTA)</bdi>, כ־<bdi dir="ltr">0.1%</bdi></p>
+              <p class="item-detail">קושר עקבות של מתכות. כך הוא מסייע למערכת השימור ומאט את חמצון השמנים.</p>
+            </li>
+            <li>
+              <p class="item-name">נתרן בנזואט <bdi lang="en" dir="ltr">(Sodium benzoate)</bdi></p>
+              <p class="item-detail">חומר משמר. בקרם על בסיס מים, חומרי שימור מסייעים לעכב התרבות של חיידקים ועובש.</p>
+            </li>
+            <li>
+              <p class="item-name">אשלגן סורבט <bdi lang="en" dir="ltr">(Potassium sorbate)</bdi></p>
+              <p class="item-detail">חומר השימור השני. שילוב שני חומרי השימור מאפשר להשתמש בהם בריכוזים נמוכים.</p>
+            </li>
           </ul>
+          <p class="small-print">האחוזים מתייחסים למתכון כפי שאני מכין אותו היום, והם עשויים להשתנות מעט לפני הייצור. הרשימה הסופית תופיע על הצנצנת בשמות התקניים לפי <bdi lang="en" dir="ltr">INCI</bdi>.</p>
         </div>
       </div>
     </section>
